@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>El Coro De Randy Fast Food</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="overlay">
+        <h1 class="logo">El Coro De Randy Fast Food</h1>
+        <p class="slogan">Pedidos rápidos directo a WhatsApp</p>
+
+        <nav class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<main id="inicio">
+    <h2 class="titulo">Menú Digital</h2>
+
+    <!-- BEBIDAS -->
+    <section class="categoria">
+        <h3>Bebidas</h3>
+        <div class="producto">
+            <img src="imagenes/jugo.jpg" alt="Jugo Natural">
+            <div class="info">
+                <h4>Jugo Natural</h4>
+                <p class="precio">$150</p>
+                <button onclick="agregarAlCarrito('Jugo Natural',150)">
+                    <i class="fas fa-cart-plus"></i> Agregar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMIDAS -->
+    <section class="categoria" id="servicios">
+        <h3>Comidas</h3>
+        <div class="producto">
+            <img src="imagenes/hamburguesa.jpg.webp" alt="Hamburguesas">
+            <div class="info">
+                <h4>Hamburguesas</h4>
+                <p class="precio">$450</p>
+                <button onclick="agregarAlCarrito('Hamburguesas',450)">
+                    <i class="fas fa-cart-plus"></i> Agregar
+                </button>
+            </div>
+        </div>
+
+        <div class="producto">
+            <img src="imagenes/pizza.jpg.webp" alt="Pizza">
+            <div class="info">
+                <h4>Pizza</h4>
+                <p class="precio">$300</p>
+                <button onclick="agregarAlCarrito('Pizza',300)">
+                    <i class="fas fa-cart-plus"></i> Agregar
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- CARRITO -->
+<div id="carrito-flotante">
+    <div id="carrito-header" onclick="toggleCarrito()">
+        🛒 Carrito (<span id="contador">0</span>)
+    </div>
+    <div id="carrito-body">
+        <ul id="lista-carrito"></ul>
+        <p>Total: $<span id="total">0</span></p>
+        <button class="btn-whatsapp" onclick="enviarWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Enviar pedido
+        </button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="contacto">
+    <p>📞 Contacto: 849-249-6558</p>
+    <p>📍 Santo Domingo, RD</p>
+</footer>
+
+<script src="carrito.js"></script>
+<script>
+    // Funciones del carrito
+    let carrito = [];
+
+    function toggleCarrito() {
+        const body = document.getElementById('carrito-body');
+        body.style.display = body.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function agregarAlCarrito(nombre, precio) {
+        carrito.push({nombre, precio});
+        actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+        const lista = document.getElementById('lista-carrito');
+        lista.innerHTML = '';
+        let total = 0;
+        carrito.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = ${item.nombre} - $${item.precio};
+            lista.appendChild(li);
+            total += item.precio;
+        });
+        document.getElementById('contador').textContent = carrito.length;
+        document.getElementById('total').textContent = total;
+    }
+
+    function enviarWhatsApp() {
+        if(carrito.length === 0) return alert("El carrito está vacío");
+        let mensaje = 'Hola, quiero pedir:\n';
+        carrito.forEach(item => {
+            mensaje += - ${item.nombre} : $${item.precio}\n;
+        });
+        mensaje += Total: $${document.getElementById('total').textContent};
+        window.open(https://wa.me/8492496558?text=${encodeURIComponent(mensaje)}, '_blank');
+    }
+</script>
+
+</body>
+</html>
